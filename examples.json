@@ -1,0 +1,5 @@
+{
+  "source": "<resources>\n    <string name=\"welcome\">Hello, %1$s!</string>\n    <string name=\"battery\">Battery: %1$d%%</string>\n    <string name=\"save\">Save</string>\n    <string name=\"cancel\">Cancel</string>\n    <string name=\"sensor\">Sensor</string>\n    <string name=\"device\">My device</string>\n    <string name=\"app\" translatable=\"false\">Kompas</string>\n</resources>",
+  "translation": "<resources>\n    <string name=\"welcome\">Halo, %1$s!</string>\n    <string name=\"battery\">Baterai: %1$s%%</string>\n    <string name=\"save\">Simpan</string>\n    <string name=\"sensor\">Sensor</string>\n    <string name=\"device\"></string>\n</resources>",
+  "clean": "<resources>\n    <string name=\"welcome\">Halo, %1$s!</string>\n    <string name=\"battery\">Baterai: %1$d%%</string>\n    <string name=\"save\">Simpan</string>\n    <string name=\"cancel\">Batal</string>\n    <string name=\"sensor\">Sensor</string>\n    <string name=\"device\">Perangkat saya</string>\n</resources>"
+}

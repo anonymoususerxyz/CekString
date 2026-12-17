@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f8fc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CekString • Terjemahan Android</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6q.2 7 8.5 11 8.3-4 8.5-11V5zM8.5 11.5l2.5 2.4 4.6-5"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M3 18V6q0-2 2-2h5l3 3h6q2 0 2 2v2M6 11h16l-3 9H3z"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h16l-4-4m4 12H4l4 4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+  <symbol id="erase" viewBox="0 0 24 24"><path d="M9 20H6l-4-4L14 4q1-1 2 0l5 5q1 1 0 2l-9 9H9M7 11l8 8m-6 1h13"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3h.01"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M10.4 4 2 19q-.5 1.5 1.5 1.5h17q2 0 1.5-1.5L13.6 4q-1.6-3-3.2 0ZM12 9v4m0 3h.01"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8M10 3v7l-6.5 9q-.8 2 1.5 2h14q2.3 0 1.5-2L14 10V3M7 14h10"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="12" fill="#5844d9"/>
+    <path d="m14 11-8 9 8 9m12-18 8 9-8 9" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="m15 20 3.8 4.2L26 15" stroke="#b4ffc6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>CekString</div>
+  <div class="right"><span class="local"><svg class="i"><use href="#shield"/></svg>Diproses di perangkatmu</span>
+  <button id="help"><svg class="i"><use href="#book"/></svg>Panduan</button></div>
+</div></header>
+
+<main class="wrap">
+  <div class="titlebar">
+    <div><h1>Periksa terjemahan Android</h1>
+    <p>Bandingkan dua berkas <code>strings.xml</code> untuk menemukan teks yang hilang atau salah format.</p></div>
+    <div class="actions">
+      <button id="demo" class="soft"><svg class="i"><use href="#flask"/></svg><span id="demoText">Contoh perbaikan</span></button>
+      <button id="clear" class="plain"><svg class="i"><use href="#erase"/></svg>Kosongkan</button>
+    </div>
+  </div>
+
+  <div class="editors">
+    <section class="editor" id="panel-source">
+      <div class="editorbar"><label for="source"><span class="dot"></span>Sumber</label>
+        <button data-pick="source"><svg class="i"><use href="#open"/></svg>Buka XML</button>
+        <input type="file" id="load-source" accept=".xml,text/xml,application/xml,.txt" hidden>
+      </div>
+      <div class="field"><pre aria-hidden="true" id="lines-source"></pre>
+        <textarea id="source" aria-describedby="name-source" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" wrap="off" placeholder="Tempel XML sumber di sini…"></textarea>
+      </div>
+      <div class="editorfoot"><span id="name-source">values/strings.xml</span><span id="count-source"></span></div>
+    </section>
+    <button id="swapFiles" title="Tukar sumber dan terjemahan" aria-label="Tukar sumber dan terjemahan"><svg class="i"><use href="#swap"/></svg></button>
+    <section class="editor" id="panel-target">
+      <div class="editorbar"><label for="target"><span class="dot"></span>Terjemahan</label>
+        <button data-pick="target"><svg class="i"><use href="#open"/></svg>Buka XML</button>
+        <input type="file" id="load-target" accept=".xml,text/xml,application/xml,.txt" hidden>
+      </div>
+      <div class="field"><pre aria-hidden="true" id="lines-target"></pre>
+        <textarea id="target" aria-describedby="name-target" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" wrap="off" placeholder="Tempel XML terjemahan di sini…"></textarea>
+      </div>
+      <div class="editorfoot"><span id="name-target">values-in/strings.xml</span><span id="count-target"></span></div>
+    </section>
+  </div>
+  <div class="toolbar">
+    <div class="info"><span id="mode"></span><span id="status" role="status"></span>
+    <button id="undo" class="plain" hidden><svg class="i"><use href="#reset"/></svg>Urungkan</button></div>
+    <button id="run" class="primary"><svg class="i"><use href="#play"/></svg>Periksa terjemahan</button>
+  </div>
+  <div id="problem" role="alert" hidden></div>
+  <section id="results" aria-labelledby="heading" tabindex="-1" hidden>
+    <div class="resultbar">
+      <div class="summary"><div class="ring" aria-hidden="true"><span id="ratio"></span></div>
+      <div><h2 id="heading">Hasil pemeriksaan</h2><p id="coverage"></p></div></div>
+      <button id="export"><svg class="i"><use href="#down"/></svg>Unduh JSON</button>
+    </div>
+    <div class="filterbar">
+      <div id="filters" role="group" aria-label="Saring hasil">
+        <button data-filter="all" aria-pressed="true">Semua <span id="all"></span></button>
+        <button data-filter="error" aria-pressed="false">Kesalahan <span id="errors"></span></button>
+        <button data-filter="warning" aria-pressed="false">Peringatan <span id="warnings"></span></button>
+      </div>
+      <label class="search"><svg class="i"><use href="#search"/></svg><input id="query" type="search" placeholder="Cari kunci" aria-label="Cari kunci"></label>
+    </div>
+    <ul id="list"></ul>
+    <button id="more" hidden>Tampilkan lagi</button>
+    <p id="empty" hidden></p>
+  </section>
+</main>
+<footer class="wrap"><span>CekString · v0.1.0</span><span>Tanpa unggahan · UTF-8 · Maks. 2 MiB per berkas</span></footer>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="resultbar"><h2 id="guide-title">Panduan singkat</h2><button id="close" aria-label="Tutup"><svg class="i"><use href="#x"/></svg></button></div>
+  <ol>
+    <li><b>Buka dua berkas.</b> Pilih XML asli di Sumber dan versi bahasa tujuan di Terjemahan. Kamu juga bisa menempelkan teks atau menyeret berkas ke tiap kotak.</li>
+    <li><b>Tekan Periksa terjemahan.</b> Angka persen menyatakan kunci yang ditemukan, termasuk yang masih bermasalah.</li>
+    <li><b>Ketuk temuan</b> untuk menyorot barisnya. Cek jenis argumen seperti <code>%1$d</code> untuk bilangan bulat dan <code>%1$s</code> untuk teks. Periksa ulang setelah mengedit.</li>
+    <li><b>Unduh JSON</b> jika kamu ingin menyimpan laporan. Untuk menyimpan perubahan XML, salin teks editor ke berkasmu sendiri.</li>
+  </ol>
+  <p>Alat ini memeriksa struktur teks. Tinjau ketepatan maknanya secara terpisah. Berkas asli tetap utuh. Perubahan dalam editor hilang saat halaman dimuat ulang.</p>
+  <p class="credits">CekString · MIT · Parser sax-js 1.6.1 · Blue Oak 1.0.0</p>
+</dialog>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
